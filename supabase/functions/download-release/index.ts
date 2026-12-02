@@ -31,8 +31,22 @@ Deno.serve(async (req: Request) => {
   if (preflight) return preflight;
   if (req.method !== "POST") return jsonError(req, "Method not allowed", 405);
 
-  const originCheck = validateMutationOrigin(req);
-  if (originCheck) return originCheck;
+  const origin = req.headers.get("Origin");
+  if (origin !== null) {
+    const originCheck = validateMutationOrigin(req);
+    if (originCheck) return originCheck;
+  } else {
+    // Allow native desktop launcher (libcurl) requests that omit Origin while
+    // still blocking browser cross-site hints lacking our custom header.
+    const secFetchSite = req.headers.get("Sec-Fetch-Site");
+    if (
+      secFetchSite &&
+      secFetchSite !== "none" &&
+      req.headers.get("x-requested-with") !== "ShednessWebClient"
+    ) {
+      return jsonError(req, "Origin not allowed", 403);
+    }
+  }
 
   const serviceClient = getServiceClient();
   const auth = await authenticateRequest(req, serviceClient);
