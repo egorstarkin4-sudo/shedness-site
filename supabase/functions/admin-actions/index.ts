@@ -343,20 +343,34 @@ Deno.serve(async (req: Request) => {
 
       if (error) return jsonError(req, "Failed to update ban state", 500);
 
+      let botWarning: string | undefined;
       if (payload.banned) {
+        const msgBody = `Вы были заблокированы на данном проекте. Причина: ${cleanReason}`;
+        const msgPayload = {
+          mediaType: "image",
+          mimeType: "image/jpeg",
+          fileName: "shedness_ban_banner.jpg",
+          localAsset: "ban_banner.jpg",
+        };
         const { error: botErr } = await serviceClient.from("bot_messages").insert({
           target_user_id: payload.targetUserId,
           kind: "media",
-          body: `Вы были заблокированы на данном проекте. Причина: ${cleanReason}`,
-          payload: {
-            mediaType: "image",
-            mimeType: "image/jpeg",
-            fileName: "shedness_ban_banner.jpg",
-            localAsset: "ban_banner.jpg",
-          },
+          body: msgBody,
+          payload: msgPayload,
         });
         if (botErr) {
-          console.error("Failed to insert ban bot message:", botErr.message);
+          const { error: rpcErr } = await serviceClient.rpc("bot_send_message", {
+            p_kind: "media",
+            p_body: msgBody,
+            p_payload: msgPayload,
+            p_target_uid: 0,
+            p_target_nick: "",
+            p_target_user_id: payload.targetUserId,
+          });
+          if (rpcErr) {
+            botWarning = `${botErr.message} / ${rpcErr.message}`;
+            console.error("Failed to send ban bot message:", botWarning);
+          }
         }
       }
 
@@ -371,7 +385,7 @@ Deno.serve(async (req: Request) => {
         metadata: payload.banned ? { reason: cleanReason } : undefined,
       });
 
-      return jsonResponse(req, { ok: true });
+      return jsonResponse(req, { ok: true, botWarning });
     }
 
     case "reset_hwid": {
