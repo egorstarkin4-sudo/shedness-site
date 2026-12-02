@@ -129,6 +129,28 @@
           </div>
         </div>
 
+        <!-- Ban Modal -->
+        <div id="admin-ban-modal" class="glass-card hidden" style="position: fixed; inset: 0; z-index: 200; background: rgba(6, 10, 16, 0.78); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; border-radius: 0; max-width: none;">
+          <div class="glass-card" style="width: 100%; max-width: 440px; border: 1px solid rgba(239, 68, 68, 0.45);">
+            <h2 style="font-size: 18px; color: #FCA5A5; margin-bottom: 6px;">Блокировка пользователя</h2>
+            <p id="ban-modal-target" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;"></p>
+            <form id="ban-modal-form" style="display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                <label class="field-label" for="ban-reason-input">Причина бана (придёт игроку от бота Shedness)</label>
+                <textarea id="ban-reason-input" class="input-field" rows="3" maxlength="500" required placeholder="Например: Использование читов / передача аккаунта"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="ban-totp-input">Код 2FA (TOTP)</label>
+                <input id="ban-totp-input" class="input-field" maxlength="6" inputmode="numeric" required placeholder="6-значный код" />
+              </div>
+              <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" id="btn-ban-cancel" class="btn-glass">Отмена</button>
+                <button type="submit" id="btn-ban-confirm" class="btn-primary" style="background: rgba(239, 68, 68, 0.85);">Заблокировать</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
         <div class="glass-card" style="overflow-x: auto;">
           <h2 style="font-size: 17px; margin-bottom: 12px;">Audit Log (Append-Only)</h2>
           <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
@@ -151,6 +173,6 @@
   <script src="./assets/js/anime.min.js"></script>
   <script src="./assets/js/effects.js?v=2"></script>
   <script src="./assets/js/animations.js"></script>
-  <script src="./assets/js/admin.js?v=2"></script>
+  <script src="./assets/js/admin.js?v=4"></script>
 </body>
 </html>

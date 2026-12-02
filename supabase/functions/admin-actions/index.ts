@@ -40,6 +40,7 @@ const AdminActionSchema = z.discriminatedUnion("action", [
     action: z.literal("ban_user"),
     targetUserId: z.string().uuid(),
     banned: z.boolean(),
+    reason: z.string().trim().max(500).optional(),
     totpCode: z.string().regex(/^\d{6}$/),
   }),
   z.object({
@@ -215,7 +216,7 @@ Deno.serve(async (req: Request) => {
       const { data: users, error } = await serviceClient
         .from("profiles")
         .select(
-          "id, email, mc_nickname, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, uid, created_at",
+          "id, email, mc_nickname, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, ban_reason, uid, created_at",
         )
         .order("created_at", { ascending: false })
         .limit(200);
@@ -312,12 +313,18 @@ Deno.serve(async (req: Request) => {
         return jsonError(req, "Cannot ban an administrator account", 403);
       }
 
+      const cleanReason = (payload.reason ?? "").trim();
+      if (payload.banned && cleanReason.length < 2) {
+        return jsonError(req, "Укажите причину блокировки (минимум 2 символа)", 400);
+      }
+
       const { error } = await serviceClient
         .from("profiles")
         .update(
           payload.banned
             ? {
                 is_banned: true,
+                ban_reason: cleanReason,
                 subscription_active: false,
                 subscription_until: "BANNED",
                 subscription_expires_at: null,
@@ -325,6 +332,7 @@ Deno.serve(async (req: Request) => {
               }
             : {
                 is_banned: false,
+                ban_reason: "",
                 subscription_active: false,
                 subscription_until: "Не активна",
                 subscription_expires_at: null,
@@ -335,6 +343,23 @@ Deno.serve(async (req: Request) => {
 
       if (error) return jsonError(req, "Failed to update ban state", 500);
 
+      if (payload.banned) {
+        const { error: botErr } = await serviceClient.from("bot_messages").insert({
+          target_user_id: payload.targetUserId,
+          kind: "media",
+          body: `Вы были заблокированы на данном проекте. Причина: ${cleanReason}`,
+          payload: {
+            mediaType: "image",
+            mimeType: "image/jpeg",
+            fileName: "shedness_ban_banner.jpg",
+            localAsset: "ban_banner.jpg",
+          },
+        });
+        if (botErr) {
+          console.error("Failed to insert ban bot message:", botErr.message);
+        }
+      }
+
       await writeAuditLog(serviceClient, {
         actorId: user.id,
         actorEmail: user.email,
@@ -343,6 +368,7 @@ Deno.serve(async (req: Request) => {
         targetId: payload.targetUserId,
         ipAddress: ip,
         userAgent,
+        metadata: payload.banned ? { reason: cleanReason } : undefined,
       });
 
       return jsonResponse(req, { ok: true });

@@ -74,7 +74,7 @@ Deno.serve(async (req: Request) => {
   const [{ data: profile }, { data: adminRow }] = await Promise.all([
     serviceClient
       .from("profiles")
-      .select("subscription_active, subscription_expires_at, is_banned")
+      .select("subscription_active, subscription_expires_at, is_banned, ban_reason")
       .eq("id", user.id)
       .maybeSingle(),
     serviceClient.from("admins").select("user_id").eq("user_id", user.id).maybeSingle(),
@@ -82,7 +82,14 @@ Deno.serve(async (req: Request) => {
 
   const isAdmin = Boolean(adminRow);
   if (profile?.is_banned) {
-    return jsonError(req, "Account access is suspended", 403);
+    const reasonText = (profile.ban_reason ?? "").trim();
+    return jsonError(
+      req,
+      reasonText
+        ? `Аккаунт заблокирован — скачивание запрещено. Причина: ${reasonText}`
+        : "Аккаунт заблокирован — скачивание запрещено",
+      403,
+    );
   }
 
   const notExpired =

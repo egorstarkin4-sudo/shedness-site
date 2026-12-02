@@ -10,6 +10,7 @@ interface ProfileRow {
   subscription_until: string | null;
   subscription_expires_at: string | null;
   is_banned: boolean;
+  ban_reason?: string | null;
   uid: number | null;
 }
 
@@ -214,7 +215,9 @@ async function loadProfile(): Promise<void> {
 
   const { data: userRes } = await supabase.auth.getUser();
   const user = userRes.user;
+  const adminBtn = $("btn-admin-panel");
   if (!user) {
+    adminBtn?.classList.add("hidden");
     authSection?.classList.remove("hidden");
     dashSection?.classList.add("hidden");
     renderLauncherBanner(false);
@@ -224,16 +227,23 @@ async function loadProfile(): Promise<void> {
   authSection?.classList.add("hidden");
   dashSection?.classList.remove("hidden");
 
-  let [{ data: prof, error: profErr }, { data: rels }] = await Promise.all([
+  let [{ data: prof, error: profErr }, { data: rels }, { data: adminRow }] = await Promise.all([
     supabase
       .from("profiles")
       .select(
-        "id, mc_nickname, avatar_url, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, uid",
+        "id, mc_nickname, avatar_url, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, ban_reason, uid",
       )
       .eq("id", user.id)
       .maybeSingle(),
     supabase.rpc("get_public_releases"),
+    supabase.from("admins").select("user_id").eq("user_id", user.id).maybeSingle(),
   ]);
+
+  if (adminRow) {
+    adminBtn?.classList.remove("hidden");
+  } else {
+    adminBtn?.classList.add("hidden");
+  }
 
   if (profErr) {
     showBanner(alertEl, `Ошибка загрузки профиля: ${profErr.message}`, "error");
@@ -249,7 +259,7 @@ async function loadProfile(): Promise<void> {
     const retry = await supabase
       .from("profiles")
       .select(
-        "id, mc_nickname, avatar_url, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, uid",
+        "id, mc_nickname, avatar_url, hwid, subscription_active, subscription_until, subscription_expires_at, is_banned, ban_reason, uid",
       )
       .eq("id", user.id)
       .maybeSingle();
@@ -296,10 +306,27 @@ async function loadProfile(): Promise<void> {
         : "Не активна";
     subStatus.style.color = profile?.is_banned ? "#FCA5A5" : active ? "#4ADE80" : "#F4F4F6";
   }
-  if (subUntil) subUntil.textContent = profile?.subscription_until || "Требуется ключ";
+  const isBanned = Boolean(profile?.is_banned);
+  const banReason = (profile?.ban_reason ?? "").trim();
+  if (subUntil) {
+    subUntil.textContent = isBanned
+      ? (banReason ? `Причина: ${banReason}` : "Доступ заблокирован администратором")
+      : (profile?.subscription_until || "Требуется ключ");
+  }
   if (hwidVal) hwidVal.textContent = profile?.hwid || "Не привязан";
 
-  if (active) {
+  const redeemBtn = $("btn-redeem") as HTMLButtonElement | null;
+  if (redeemBtn) redeemBtn.disabled = isBanned;
+
+  if (dlLocked) {
+    dlLocked.textContent = isBanned
+      ? (banReason
+          ? `Ваш аккаунт заблокирован — скачивание сборок и лаунчера запрещено. Причина: ${banReason}`
+          : "Ваш аккаунт заблокирован — скачивание сборок и лаунчера запрещено.")
+      : "Для скачивания лаунчера необходима активная лицензия. Активируйте ключ выше.";
+  }
+
+  if (active && !isBanned) {
     dlLocked?.classList.add("hidden");
     dlControls?.classList.remove("hidden");
     renderReleaseBox();

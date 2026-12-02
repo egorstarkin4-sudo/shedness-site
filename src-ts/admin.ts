@@ -8,6 +8,8 @@ interface AdminUserRow {
   subscription_active: boolean;
   subscription_until: string;
   is_banned: boolean;
+  ban_reason?: string | null;
+  is_admin?: boolean;
   uid: number;
 }
 
@@ -29,6 +31,7 @@ interface AuditLogRow {
 }
 
 let sessionToken = "";
+let pendingBanUser: AdminUserRow | null = null;
 
 function $(id: string): HTMLElement | null {
   return document.getElementById(id);
@@ -101,11 +104,22 @@ async function refreshUsers(): Promise<void> {
 
     const tdSub = document.createElement("td");
     tdSub.style.padding = "10px 6px";
-    tdSub.textContent = u.subscription_until;
+    tdSub.textContent = u.is_banned ? `BANNED` : u.subscription_until;
+    if (u.is_banned) {
+      tdSub.style.color = "#FCA5A5";
+      if (u.ban_reason) {
+        const br = document.createElement("div");
+        br.style.fontSize = "11px";
+        br.style.color = "var(--text-secondary)";
+        br.textContent = `Причина: ${u.ban_reason}`;
+        tdSub.appendChild(br);
+      }
+    }
 
     const tdAct = document.createElement("td");
     tdAct.style.padding = "10px 6px";
     tdAct.style.display = "flex";
+    tdAct.style.flexWrap = "wrap";
     tdAct.style.gap = "6px";
 
     const btnGrant = document.createElement("button");
@@ -131,6 +145,57 @@ async function refreshUsers(): Promise<void> {
     };
 
     tdAct.append(btnGrant, btnReset);
+
+    if (!u.is_admin) {
+      const btnBan = document.createElement("button");
+      btnBan.type = "button";
+      btnBan.className = "btn-glass";
+      btnBan.style.padding = "4px 8px";
+      btnBan.style.fontSize = "11.5px";
+      if (u.is_banned) {
+        btnBan.style.borderColor = "rgba(74, 222, 128, 0.45)";
+        btnBan.style.color = "#86EFAC";
+        btnBan.textContent = "Разбанить";
+        btnBan.onclick = async () => {
+          const reauthInput = ($("admin-reauth-totp") as HTMLInputElement | null)?.value.trim() ?? "";
+          const totpCode = /^\d{6}$/.test(reauthInput)
+            ? reauthInput
+            : (window.prompt(`Разбан ${u.mc_nickname || u.email}. Введите 6-значный код TOTP:`) ?? "").trim();
+          if (!/^\d{6}$/.test(totpCode)) {
+            showBanner($("admin-alert"), "Введите 6-значный TOTP код подтверждения", "error");
+            return;
+          }
+          const ok = await adminAction({
+            action: "ban_user",
+            targetUserId: u.id,
+            banned: false,
+            totpCode,
+          });
+          if (ok) {
+            showBanner($("admin-alert"), `Пользователь ${u.mc_nickname || u.email} разбанен`, "success");
+            await Promise.all([refreshUsers(), refreshAudit()]);
+          }
+        };
+      } else {
+        btnBan.style.borderColor = "rgba(239, 68, 68, 0.45)";
+        btnBan.style.color = "#FCA5A5";
+        btnBan.textContent = "Бан";
+        btnBan.onclick = () => {
+          pendingBanUser = u;
+          const targetEl = $("ban-modal-target");
+          if (targetEl) targetEl.textContent = `Игрок: ${u.mc_nickname || "—"} (UID #${u.uid}) • ${u.email}`;
+          const reasonInp = $("ban-reason-input") as HTMLTextAreaElement | null;
+          if (reasonInp) reasonInp.value = "";
+          const totpInp = $("ban-totp-input") as HTMLInputElement | null;
+          const mainTotp = (($("admin-reauth-totp") as HTMLInputElement | null)?.value ?? "").trim();
+          if (totpInp) totpInp.value = /^\d{6}$/.test(mainTotp) ? mainTotp : "";
+          $("admin-ban-modal")?.classList.remove("hidden");
+          reasonInp?.focus();
+        };
+      }
+      tdAct.append(btnBan);
+    }
+
     tr.append(tdUid, tdUser, tdSub, tdAct);
     tbody.appendChild(tr);
   });
@@ -243,7 +308,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   );
 
   if (!statusRes.ok || !statusRes.data) {
-    notFoundEl?.classList.remove("hidden");
+    if (statusRes.status === 404) {
+      notFoundEl?.classList.remove("hidden");
+    } else {
+      showBanner(alertEl, statusRes.error ?? "Не удалось проверить статус 2FA (admin-totp)", "error");
+    }
     return;
   }
 
@@ -299,6 +368,47 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   $("btn-search-users")?.addEventListener("click", () => void refreshUsers());
+
+  $("btn-ban-cancel")?.addEventListener("click", () => {
+    pendingBanUser = null;
+    $("admin-ban-modal")?.classList.add("hidden");
+  });
+
+  $("ban-modal-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!pendingBanUser) return;
+    hideBanner(alertEl);
+    const reason = (($("ban-reason-input") as HTMLTextAreaElement | null)?.value ?? "").trim();
+    const totpCode = (($("ban-totp-input") as HTMLInputElement | null)?.value ?? "").trim();
+    if (reason.length < 2) {
+      showBanner(alertEl, "Укажите причину бана (минимум 2 символа)", "error");
+      return;
+    }
+    if (!/^\d{6}$/.test(totpCode)) {
+      showBanner(alertEl, "Введите 6-значный TOTP код подтверждения", "error");
+      return;
+    }
+    const target = pendingBanUser;
+    const btn = $("btn-ban-confirm") as HTMLButtonElement | null;
+    if (btn) btn.disabled = true;
+    try {
+      const ok = await adminAction({
+        action: "ban_user",
+        targetUserId: target.id,
+        banned: true,
+        reason,
+        totpCode,
+      });
+      if (ok) {
+        pendingBanUser = null;
+        $("admin-ban-modal")?.classList.add("hidden");
+        showBanner(alertEl, `Игрок ${target.mc_nickname || target.email} заблокирован и получил сообщение от бота Shedness.`, "success");
+        await Promise.all([refreshUsers(), refreshAudit()]);
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
 
   $("gen-key-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
