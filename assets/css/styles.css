@@ -103,20 +103,20 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Faceted squares + triangles geometric slate relief (easy to revert) */
+/* Subtle faceted squares + triangles geometric slate relief */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  opacity: 0.26;
   background-image:
-    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(110, 184, 230, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 95% 65% at 50% 112%, rgba(0, 0, 0, 0.52) 0%, transparent 65%),
+    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(110, 184, 230, 0.14) 0%, transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg%3E%3Crect x='0' y='0' width='120' height='120' fill='rgba(237,240,245,0.014)'/%3E%3Cpolygon points='0,0 120,0 0,120' fill='rgba(237,240,245,0.032)'/%3E%3Cpolygon points='120,0 120,120 0,120' fill='rgba(0,0,0,0.22)'/%3E%3Crect x='120' y='0' width='120' height='120' fill='rgba(0,0,0,0.14)'/%3E%3Cpolygon points='120,0 240,0 240,120' fill='rgba(237,240,245,0.024)'/%3E%3Cpolygon points='120,0 240,120 120,120' fill='rgba(0,0,0,0.18)'/%3E%3Crect x='0' y='120' width='120' height='120' fill='rgba(0,0,0,0.18)'/%3E%3Cpolygon points='0,120 120,120 120,240' fill='rgba(237,240,245,0.018)'/%3E%3Cpolygon points='0,120 60,180 0,240' fill='rgba(237,240,245,0.04)'/%3E%3Cpolygon points='0,240 60,180 120,240' fill='rgba(0,0,0,0.28)'/%3E%3Crect x='120' y='120' width='120' height='120' fill='rgba(237,240,245,0.02)'/%3E%3Cpolygon points='120,120 240,120 180,180' fill='rgba(237,240,245,0.042)'/%3E%3Cpolygon points='240,120 240,240 180,180' fill='rgba(0,0,0,0.26)'/%3E%3Cpolygon points='120,120 180,180 120,240' fill='rgba(0,0,0,0.12)'/%3E%3Cpolygon points='120,240 180,180 240,240' fill='rgba(237,240,245,0.012)'/%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath stroke='rgba(0,0,0,0.38)' d='M0 0 H240 M0 120 H240 M0 0 V240 M120 0 V240 M0 120 L120 0 M120 0 L240 120 M0 120 L120 240 M0 240 L60 180 M120 120 L240 240 M240 120 L120 240'/%3E%3Cpath stroke='rgba(237,240,245,0.055)' transform='translate(1,1)' d='M0 0 H240 M0 120 H240 M0 0 V240 M120 0 V240 M0 120 L120 0 M120 0 L240 120 M0 120 L120 240 M120 120 L240 240 M240 120 L120 240'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  background-size: 100% 100%, 100% 100%, 240px 240px;
-  mask-image: radial-gradient(ellipse 96% 90% at 50% 30%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
-  -webkit-mask-image: radial-gradient(ellipse 96% 90% at 50% 30%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+  background-size: 100% 100%, 240px 240px;
+  mask-image: radial-gradient(ellipse 92% 84% at 50% 34%, #000 30%, rgba(0, 0, 0, 0.12) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 34%, #000 30%, rgba(0, 0, 0, 0.12) 100%);
 }
 
 body::after {
