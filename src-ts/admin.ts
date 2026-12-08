@@ -33,6 +33,22 @@ interface AuditLogRow {
 let sessionToken = "";
 let pendingBanUser: AdminUserRow | null = null;
 
+function readOrPromptTotp(promptLabel: string): string | null {
+  const inp = $("admin-reauth-totp") as HTMLInputElement | null;
+  const val = (inp?.value ?? "").trim();
+  const code = /^\d{6}$/.test(val) ? val : (window.prompt(promptLabel) ?? "").trim();
+  if (!/^\d{6}$/.test(code)) {
+    showBanner($("admin-alert"), "Введите 6-значный TOTP код подтверждения", "error");
+    return null;
+  }
+  return code;
+}
+
+function clearReauthTotp(): void {
+  const inp = $("admin-reauth-totp") as HTMLInputElement | null;
+  if (inp) inp.value = "";
+}
+
 function $(id: string): HTMLElement | null {
   return document.getElementById(id);
 }
@@ -129,8 +145,13 @@ async function refreshUsers(): Promise<void> {
     btnGrant.style.fontSize = "11.5px";
     btnGrant.textContent = "+30д";
     btnGrant.onclick = async () => {
-      await adminAction({ action: "grant_subscription", targetUserId: u.id, days: 30 });
-      await refreshUsers();
+      const totpCode = readOrPromptTotp(`Выдать +30д игроку ${u.mc_nickname || u.email}. Введите 6-значный код TOTP:`);
+      if (!totpCode) return;
+      const ok = await adminAction({ action: "grant_subscription", targetUserId: u.id, days: 30, totpCode });
+      if (ok) {
+        clearReauthTotp();
+        await Promise.all([refreshUsers(), refreshAudit()]);
+      }
     };
 
     const btnReset = document.createElement("button");
@@ -140,8 +161,13 @@ async function refreshUsers(): Promise<void> {
     btnReset.style.fontSize = "11.5px";
     btnReset.textContent = "Reset HWID";
     btnReset.onclick = async () => {
-      await adminAction({ action: "reset_hwid", targetUserId: u.id });
-      await refreshUsers();
+      const totpCode = readOrPromptTotp(`Сброс HWID для ${u.mc_nickname || u.email}. Введите 6-значный код TOTP:`);
+      if (!totpCode) return;
+      const ok = await adminAction({ action: "reset_hwid", targetUserId: u.id, totpCode });
+      if (ok) {
+        clearReauthTotp();
+        await Promise.all([refreshUsers(), refreshAudit()]);
+      }
     };
 
     tdAct.append(btnGrant, btnReset);
@@ -458,13 +484,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const safeFileName = file.name.replace(/[^A-Za-z0-9._-]/g, "_");
-    const prep = await adminAction<{ storage_path: string; signed_url: string }>({
+    const prep = await adminAction<{ storage_path: string; signed_url: string; upload_ticket: string }>({
       action: "prepare_release_upload",
       version,
       platform,
       fileName: safeFileName,
+      totpCode,
     });
     if (!prep) return;
+    clearReauthTotp();
 
     const putRes = await fetch(prep.signed_url, {
       method: "PUT",
@@ -487,7 +515,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       fileSize: file.size,
       sha256,
       isLatest: true,
-      totpCode,
+      uploadTicket: prep.upload_ticket,
     });
     if (created) {
       showBanner(alertEl, `Релиз v${created.release.version} опубликован (SHA-256: ${sha256})`, "success");
