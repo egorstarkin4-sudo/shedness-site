@@ -28,3 +28,6 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 *.log
+
+# Keep backend SQL & Edge Functions out of public Pages repo
+supabase/
