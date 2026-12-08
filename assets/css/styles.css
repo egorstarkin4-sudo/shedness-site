@@ -1511,63 +1511,110 @@ code,
 }
 
 /* ============================================================================
- * Releases & Verification
+ * Releases & Verification (Editorial transparent rows matching Variant E)
  * ============================================================================ */
-.release-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 24px;
+#public-releases-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: border-color var(--dur-med) var(--ease), background-color var(--dur-med) var(--ease);
+  gap: 0;
+}
+
+.release-card {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 20px 12px;
+  margin: 0 -12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color var(--dur-med) var(--ease), border-color var(--dur-med) var(--ease);
+}
+
+.release-card:first-child {
+  padding-top: 4px;
+}
+
+.release-card:hover {
+  background-color: rgba(237, 240, 245, 0.03);
+  border-bottom-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.release-card::before {
+  display: none;
 }
 
 .release-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .release-ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
+.release-ver::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.release-card:first-child .release-ver::before {
+  background-color: var(--accent);
+}
+
 .release-meta {
   font-size: 13px;
   color: var(--text-secondary);
+  padding-left: 16px;
 }
 
 .release-sha {
   font-size: 12px;
   color: var(--text-muted);
   font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  padding-left: 16px;
   word-break: break-all;
+  opacity: 0.82;
 }
 
 /* ============================================================================
- * FAQ Accordion
+ * FAQ Accordion (Editorial border-bottom rows matching Variant E)
  * ============================================================================ */
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   max-width: 760px;
 }
 
 .faq-item {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
   padding: 0;
   overflow: hidden;
+  transition: border-color var(--dur-med) var(--ease);
+}
+
+.faq-item:hover {
+  border-bottom-color: var(--border-strong);
 }
 
 .faq-trigger {
@@ -1575,7 +1622,7 @@ code,
   background: transparent;
   border: none;
   color: var(--text-primary);
-  padding: 18px 20px;
+  padding: 20px 0;
   text-align: left;
   font-size: 15px;
   font-weight: 500;
@@ -1586,6 +1633,10 @@ code,
   gap: 16px;
 }
 
+.faq-item:first-child .faq-trigger {
+  padding-top: 4px;
+}
+
 .faq-trigger svg {
   width: 16px;
   height: 16px;
@@ -1593,18 +1644,19 @@ code,
   stroke-width: 1.5;
   fill: none;
   flex-shrink: 0;
-  transition: transform var(--dur-fast) var(--ease);
+  transition: transform var(--dur-fast) var(--ease), stroke var(--dur-fast) var(--ease);
 }
 
 .faq-item.open .faq-trigger svg {
   transform: rotate(45deg);
+  stroke: var(--accent);
 }
 
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  padding: 0 20px;
+  padding: 0;
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.6;
