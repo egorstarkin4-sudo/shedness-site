@@ -21,16 +21,16 @@ function getAnime(): AnimeInstance | null {
 
 function animatePageEntrance(anime: AnimeInstance): void {
   const heroTargets = document.querySelectorAll(
-    ".hero .pill-tag, .hero .hero-title, .hero .hero-sub, .hero .hero-cta-row, #preview",
+    ".hero .hero-meta, .hero .hero-title, .hero .hero-sub, .hero .hero-cta-row, #preview",
   );
   if (heroTargets.length > 0) {
     anime({
       targets: heroTargets,
       opacity: [0, 1],
-      translateY: [18, 0],
-      delay: anime.stagger(70, { start: 40 }),
-      duration: 620,
-      easing: "easeOutExpo",
+      translateY: [8, 0],
+      delay: anime.stagger(45, { start: 20 }),
+      duration: 380,
+      easing: "cubicBezier(0.22, 1, 0.36, 1)",
     });
     return;
   }
@@ -40,50 +40,16 @@ function animatePageEntrance(anime: AnimeInstance): void {
     anime({
       targets: pageCards,
       opacity: [0, 1],
-      translateY: [14, 0],
-      delay: anime.stagger(55),
-      duration: 500,
-      easing: "easeOutCubic",
+      translateY: [8, 0],
+      delay: anime.stagger(40),
+      duration: 340,
+      easing: "cubicBezier(0.22, 1, 0.36, 1)",
     });
   }
 }
 
-function initScrollReveals(anime: AnimeInstance): void {
-  const sections = document.querySelectorAll<HTMLElement>(".section");
-  if (sections.length === 0 || typeof IntersectionObserver !== "function") return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const section = entry.target as HTMLElement;
-        observer.unobserve(section);
-
-        const targets = section.querySelectorAll(".section-head, .glass-card");
-        if (targets.length === 0) return;
-
-        anime({
-          targets,
-          opacity: [0, 1],
-          translateY: [20, 0],
-          delay: anime.stagger(65),
-          duration: 580,
-          easing: "easeOutExpo",
-        });
-      });
-    },
-    { threshold: 0.12 },
-  );
-
-  sections.forEach((sec) => {
-    const rect = sec.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.9) {
-      sec.querySelectorAll<HTMLElement>(".section-head, .glass-card").forEach((el) => {
-        el.style.opacity = "0";
-      });
-      observer.observe(sec);
-    }
-  });
+function initScrollReveals(_anime: AnimeInstance): void {
+  // Static sections below the fold: no opacity:0 scroll hiding or flying cards.
 }
 
 function initLauncherTabAnimations(anime: AnimeInstance): void {
@@ -114,10 +80,9 @@ function initLauncherTabAnimations(anime: AnimeInstance): void {
       anime.remove(pill);
       anime({
         targets: pill,
-        scale: [0.9, 1],
-        opacity: [0.5, 1],
-        duration: 240,
-        easing: "easeOutBack",
+        opacity: [0.4, 1],
+        duration: 160,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
       });
     });
   });

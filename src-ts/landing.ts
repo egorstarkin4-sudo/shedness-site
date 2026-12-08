@@ -27,12 +27,20 @@ function initLauncherTabs(): void {
   const loaderPill = document.getElementById("preview-loader-pill");
   const consoleLine = document.getElementById("preview-console-line");
 
+  const LOADER_LABELS: Record<string, string> = {
+    vanilla: "Vanilla",
+    fabric: "Fabric",
+    quilt: "Quilt",
+    neoforge: "NeoForge",
+    forge: "Forge",
+  };
+
   loaderBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.loaderChoice ?? "fabric";
       loaderBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      if (loaderPill) loaderPill.textContent = val.toUpperCase();
-      if (consoleLine) consoleLine.textContent = `[Shedness] Профиль ${val} 1.21.4 готов к запуску`;
+      if (loaderPill) loaderPill.textContent = LOADER_LABELS[val] ?? val;
+      if (consoleLine) consoleLine.textContent = `[Shedness] Профиль ${val} 1.21.11 готов к запуску`;
     });
   });
 }
@@ -68,36 +76,32 @@ async function initAuthHeaderAndReleases(): Promise<void> {
   listEl.replaceChildren();
   (releases as PublicRelease[]).slice(0, 4).forEach((rel) => {
     const card = document.createElement("div");
-    card.className = "glass-subcard";
+    card.className = "release-card";
 
     const top = document.createElement("div");
-    top.style.display = "flex";
-    top.style.justifyContent = "space-between";
-    top.style.marginBottom = "6px";
+    top.className = "release-top";
 
-    const title = document.createElement("strong");
-    title.style.fontSize = "14.5px";
-    title.textContent = `v${rel.version} • ${rel.platform.toUpperCase()}`;
+    const title = document.createElement("span");
+    title.className = "release-ver";
+    const platformLabel =
+      rel.platform === "windows" ? "Windows" : rel.platform === "macos" ? "macOS" : rel.platform === "linux" ? "Linux" : rel.platform;
+    title.textContent = `v${rel.version} · ${platformLabel}`;
 
     const badge = document.createElement("span");
-    badge.className = "pill-tag";
-    badge.style.marginBottom = "0";
-    badge.textContent = `${rel.channel} • ${(rel.file_size / (1024 * 1024)).toFixed(1)} MB`;
+    badge.className = "mono";
+    badge.style.fontSize = "12px";
+    badge.style.color = "var(--text-muted)";
+    badge.textContent = `${rel.channel} · ${(rel.file_size / (1024 * 1024)).toFixed(1)} MB`;
 
     top.append(title, badge);
 
     const meta = document.createElement("div");
-    meta.style.fontSize = "12.5px";
-    meta.style.color = "var(--text-secondary)";
-    meta.style.marginBottom = "6px";
-    meta.textContent = `${rel.file_name} • ${rel.min_os}`;
+    meta.className = "release-meta";
+    meta.textContent = `${rel.file_name} · ${rel.min_os}`;
 
     const sha = document.createElement("div");
-    sha.style.fontSize = "11.5px";
-    sha.style.color = "#A3E635";
-    sha.style.fontFamily = "ui-monospace, SFMono-Regular, Menlo, monospace";
-    sha.style.wordBreak = "break-all";
-    sha.textContent = `SHA256: ${rel.sha256}`;
+    sha.className = "release-sha";
+    sha.textContent = `SHA-256: ${rel.sha256}`;
 
     card.append(top, meta, sha);
     listEl.appendChild(card);
