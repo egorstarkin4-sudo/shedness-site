@@ -1007,6 +1007,140 @@ code,
   border: 1px solid rgba(237, 240, 245, 0.12);
 }
 
+/* Non-clickable preview controls (keeps card pointer-events alive for Liquid Glass highlight) */
+.preview-static-controls button,
+.preview-static-controls a {
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+}
+
+/* Preview Liquid Glass toggle bar below the launcher window */
+.preview-controls-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.preview-controls-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.site-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.site-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.site-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.site-toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.site-toggle input:checked + .site-toggle-track {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-toggle input:checked + .site-toggle-track::after {
+  transform: translateX(18px);
+  background-color: #111317;
+}
+
+.site-toggle-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Real iOS 26 Liquid Glass optical refraction inside #preview when toggled ON */
+#preview.preview-liquid-glass .ember-topbar {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: url(#lg-ios26-chrome) blur(var(--lg-blur-chrome, 9px)) saturate(175%) brightness(1.08);
+  -webkit-backdrop-filter: blur(12px) saturate(175%) brightness(1.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+#preview.preview-liquid-glass .ember-whatsnew-card,
+#preview.preview-liquid-glass .ember-launch-dock {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.10) 100%);
+  backdrop-filter: url(#lg-ios26-card) blur(var(--lg-blur-card, 8px)) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+#preview.preview-liquid-glass .ember-whatsnew-card::after,
+#preview.preview-liquid-glass .ember-launch-dock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 72%
+  );
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+#preview.preview-liquid-glass .ember-whatsnew-card.lg-lit::after,
+#preview.preview-liquid-glass .ember-launch-dock.lg-lit::after {
+  opacity: 1;
+}
+
+#preview.preview-liquid-glass .ember-ram-chip,
+#preview.preview-liquid-glass .ember-account-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
 @media (max-width: 900px) {
   .ember-topbar {
     height: auto;

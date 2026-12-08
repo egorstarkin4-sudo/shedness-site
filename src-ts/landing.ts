@@ -11,51 +11,32 @@ interface PublicRelease {
   min_os: string;
 }
 
+declare global {
+  interface Window {
+    ShednessLiquidGlass?: {
+      update: (opts: { enabled: boolean; blur?: number }) => void;
+    };
+  }
+}
+
+function initPreviewLiquidGlass(): void {
+  const preview = document.getElementById("preview");
+  const toggle = document.getElementById("chk-preview-lg") as HTMLInputElement | null;
+  if (!preview || !toggle) return;
+
+  const apply = (on: boolean) => {
+    preview.classList.toggle("preview-liquid-glass", on);
+    document.body.classList.toggle("liquid-glass", on);
+    window.ShednessLiquidGlass?.update({ enabled: on, blur: 18 });
+  };
+
+  toggle.addEventListener("change", () => apply(toggle.checked));
+  apply(toggle.checked);
+}
+
 function initLauncherTabs(): void {
-  const navBtns = document.querySelectorAll<HTMLButtonElement>("[data-launcher-tab]");
-  const views = document.querySelectorAll<HTMLElement>("[data-launcher-view]");
-
-  navBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.launcherTab;
-      navBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      views.forEach((v) => v.classList.toggle("active", v.dataset.launcherView === target));
-    });
-  });
-
-  const loaderBtns = document.querySelectorAll<HTMLButtonElement>("[data-loader-choice]");
-  const loaderPill = document.getElementById("preview-loader-pill");
-  const consoleLine = document.getElementById("preview-console-line");
-
-  const LOADER_LABELS: Record<string, string> = {
-    vanilla: "Vanilla",
-    fabric: "Fabric",
-    quilt: "Quilt",
-    neoforge: "NeoForge",
-    forge: "Forge",
-  };
-
-  let currentLoader = "fabric";
-  const updateConsoleLine = () => {
-    if (!consoleLine) return;
-    const tFn = window.ShednessSiteI18n?.t;
-    consoleLine.textContent = tFn
-      ? tFn("prof.consoleReady", { loader: currentLoader })
-      : `[Shedness] Профиль ${currentLoader} 1.21.11 готов к запуску`;
-  };
-
-  loaderBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const val = btn.dataset.loaderChoice ?? "fabric";
-      currentLoader = val;
-      loaderBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      if (loaderPill) loaderPill.textContent = LOADER_LABELS[val] ?? val;
-      updateConsoleLine();
-    });
-  });
-
-  window.addEventListener("shedness:lang-change", updateConsoleLine);
-  updateConsoleLine();
+  // Preview controls are intentionally non-interactive; keep Liquid Glass toggle active.
+  initPreviewLiquidGlass();
 }
 
 function initFaq(): void {

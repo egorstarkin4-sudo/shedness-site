@@ -57,8 +57,8 @@
           </div>
         </div>
 
-        <!-- Interactive Ember Launcher Window Preview -->
-        <div id="preview" class="launcher-window ember-preview" aria-label="Shedness Launcher Ember Preview">
+        <!-- Ember Launcher Window Preview (non-interactive controls + live Liquid Glass toggle) -->
+        <div id="preview" class="launcher-window ember-preview preview-static-controls" aria-label="Shedness Launcher Ember Preview">
           <div class="ember-topbar">
             <div class="ember-topbar-left">
               <div class="ember-brand">
@@ -134,80 +134,23 @@
                       </div>
                     </div>
                   </div>
-                  <a href="./profile.html#download" class="btn-primary" data-i18n="hero.ctaDownload">Скачать лаунчер</a>
+                  <span class="btn-primary" aria-hidden="true" data-i18n="ember.playBtn">Играть</span>
                 </div>
-              </div>
-            </div>
-
-            <!-- Versions View -->
-            <div class="launcher-view" data-launcher-view="versions">
-              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                <div>
-                  <div class="feature-title tabular">Minecraft 1.21.11</div>
-                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver1Desc">Vanilla, Fabric, Quilt, NeoForge и Forge</div>
-                </div>
-                <span class="mono" style="font-size: 12px; color: var(--accent);" data-i18n="ember.verLatest">Актуальная</span>
-              </div>
-              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                <div>
-                  <div class="feature-title tabular">Minecraft 1.20.4</div>
-                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver2Desc">Стабильные сборки Modrinth и CurseForge</div>
-                </div>
-                <span class="mono" style="font-size: 12px; color: var(--text-muted);" data-i18n="ember.verRelease">Релиз</span>
-              </div>
-              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                <div>
-                  <div class="feature-title tabular">1.7.10 — 1.21.x</div>
-                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver3Desc">Полный каталог релизов и снапшотов с изолированными инстанциями</div>
-                </div>
-                <span class="mono" style="font-size: 12px; color: var(--text-muted);" data-i18n="ember.verArchive">Архив</span>
-              </div>
-            </div>
-
-            <!-- Mods View -->
-            <div class="launcher-view" data-launcher-view="mods">
-              <div class="grid-3">
-                <div class="ember-panel-card">
-                  <div class="feature-title">Sodium</div>
-                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod1Meta">Modrinth · Оптимизация</div>
-                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod1Desc">Переписанный рендер мира с высоким и ровным FPS</p>
-                </div>
-                <div class="ember-panel-card">
-                  <div class="feature-title">Iris Shaders</div>
-                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod2Meta">Modrinth · Шейдеры</div>
-                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod2Desc">Запуск современных шейдерпаков на Fabric, Quilt и NeoForge</p>
-                </div>
-                <div class="ember-panel-card">
-                  <div class="feature-title">CurseForge + Modrinth</div>
-                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod3Meta">Прямой каталог</div>
-                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod3Desc">Поиск модов, ресурспаков, шейдеров и .mrpack прямо из лаунчера</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Skins View -->
-            <div class="launcher-view" data-launcher-view="skins">
-              <div class="ember-panel-card">
-                <div class="feature-title" style="margin-bottom: 8px;" data-i18n="ember.skinsTitle">Скин-студия 64×64 и 3D-превью</div>
-                <p class="feature-desc" style="font-size: 13px; margin-bottom: 12px;" data-i18n="ember.skinsDesc">
-                  Встроенный пиксельный редактор текстур, выбор модели Classic (4px) и Slim (3px), вращаемое WebGL 3D-превью и управление плащами.
-                </p>
-                <div class="mono" style="font-size: 12px; color: var(--text-muted);">
-                  64×64 Editor · Classic / Slim · 3D WebGL · Capes
-                </div>
-              </div>
-            </div>
-
-            <!-- Settings View -->
-            <div class="launcher-view" data-launcher-view="settings">
-              <div class="ember-panel-card">
-                <div class="feature-title" style="margin-bottom: 8px;" data-i18n="ember.settingsTitle">Java, память и Discord RPC</div>
-                <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.settingsDesc">
-                  Автопоиск Java через PATH и JAVA_HOME, раздельные настройки RAM и JVM-аргументов для каждой сборки, снапшоты миров и статус игры в Discord.
-                </p>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="preview-controls-bar">
+          <div class="preview-controls-info">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="preview.lgDesc">Оптическое преломление iOS 26 Liquid Glass прямо в превью</span>
+          </div>
+          <label class="site-toggle" for="chk-preview-lg">
+            <span class="site-toggle-label">Liquid Glass</span>
+            <input type="checkbox" id="chk-preview-lg" />
+            <span class="site-toggle-track"></span>
+          </label>
         </div>
       </section>
 
@@ -376,6 +319,7 @@
 
   <script src="./assets/js/site-config.js"></script>
   <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/liquid_glass.js"></script>
   <script src="./assets/js/anime.min.js"></script>
   <script src="./assets/js/effects.js"></script>
   <script src="./assets/js/animations.js"></script>
