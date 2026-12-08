@@ -1266,6 +1266,48 @@ code,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+/* ============================================================================
+ * GPU-Accelerated CSS Snowfall (matches Shedness Launcher)
+ * ============================================================================ */
+#winter-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.wf {
+  position: absolute;
+  top: -24px;
+  pointer-events: none;
+  will-change: transform;
+  animation:
+    wf-fall var(--wf-dur, 10s) linear var(--wf-delay, 0s) infinite,
+    wf-sway var(--wf-sway-dur, 4s) ease-in-out var(--wf-delay, 0s) infinite alternate;
+}
+
+.wf-dot {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(215, 236, 255, 0.72) 55%, rgba(190, 224, 255, 0) 100%);
+}
+
+.wf-crystal {
+  background: url("../img/snowflake.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 3px rgba(190, 225, 255, 0.45));
+}
+
+@keyframes wf-fall {
+  from { transform: translate3d(0, -32px, 0); }
+  to   { transform: translate3d(0, calc(100vh + 32px), 0); }
+}
+
+@keyframes wf-sway {
+  from { margin-left: 0; }
+  to   { margin-left: var(--wf-sway, 20px); }
+}
+
 @media (max-width: 900px) {
   .ember-topbar {
     height: auto;
