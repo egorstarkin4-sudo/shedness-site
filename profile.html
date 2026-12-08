@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>Shedness Launcher — Личный кабинет</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Shedness — Личный кабинет</title>
   <link rel="icon" type="image/png" href="./assets/img/logo.png" />
   <link rel="stylesheet" href="./assets/css/styles.css" />
 </head>
-<body>
+<body data-i18n-title="page.title.profile">
   <div class="shader-fallback-bg" aria-hidden="true"></div>
   <canvas id="bg-shader-canvas" aria-hidden="true"></canvas>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -22,8 +22,12 @@
           <span>Shedness</span>
         </a>
         <div class="header-actions">
-          <a href="./admin.html" id="btn-admin-panel" class="nav-text-action hidden">Админ-панель</a>
-          <a href="./index.html" class="btn-glass">На главную</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang-choice="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang-choice="en">EN</button>
+          </div>
+          <a href="./admin.html" id="btn-admin-panel" class="nav-text-action hidden" data-i18n="nav.admin">Админ-панель</a>
+          <a href="./index.html" class="btn-glass" data-i18n="nav.home">На главную</a>
         </div>
       </div>
     </header>
@@ -51,20 +55,19 @@
 
       <!-- Auth View -->
       <section id="auth-section" class="glass-card" style="max-width: 460px; margin: 20px auto;">
-        <span class="pill-tag">Аккаунт</span>
-        <h1 style="font-size: 24px; margin-bottom: 6px;">Вход в Shedness</h1>
-        <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px;">
+        <h1 style="font-family: var(--font-heading); font-size: 24px; font-weight: 500; margin-bottom: 8px;" data-i18n="prof.authTitle">Вход в Shedness</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;" data-i18n="prof.authSub">
           Минимальный профиль: только ник и лицензия.
         </p>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
-          <button type="button" id="tab-login" class="btn-primary">Вход</button>
-          <button type="button" id="tab-register" class="btn-glass">Регистрация</button>
+          <button type="button" id="tab-login" class="btn-primary" data-i18n="prof.tabLogin">Вход</button>
+          <button type="button" id="tab-register" class="btn-glass" data-i18n="prof.tabRegister">Регистрация</button>
         </div>
 
-        <form id="auth-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <form id="auth-form" style="display: flex; flex-direction: column; gap: 16px;">
           <div id="reg-nick-wrap" class="hidden">
-            <label class="field-label" for="reg-nick">Никнейм</label>
+            <label class="field-label" for="reg-nick" data-i18n="prof.nick">Никнейм</label>
             <input id="reg-nick" class="input-field" maxlength="16" placeholder="PlayerName" />
           </div>
 
@@ -74,16 +77,16 @@
           </div>
 
           <div>
-            <label class="field-label" for="auth-password">Пароль</label>
+            <label class="field-label" for="auth-password" data-i18n="prof.password">Пароль</label>
             <input id="auth-password" type="password" class="input-field" required autocomplete="current-password" placeholder="••••••••" />
           </div>
 
           <div id="auth-turnstile"></div>
 
-          <button type="submit" id="btn-auth-submit" class="btn-primary">Войти</button>
+          <button type="submit" id="btn-auth-submit" class="btn-primary" data-i18n="prof.submitLogin">Войти</button>
 
           <div style="text-align: right;">
-            <a href="./reset-password.html" style="font-size: 12.5px; color: var(--text-secondary);">Забыли пароль?</a>
+            <a href="./reset-password.html" style="font-size: 13px; color: var(--text-secondary);" data-i18n="prof.forgot">Забыли пароль?</a>
           </div>
         </form>
       </section>
@@ -101,45 +104,45 @@
               <div id="prof-email" style="font-size: 13px; color: var(--text-secondary);"></div>
             </div>
           </div>
-          <button type="button" id="btn-logout" class="btn-glass">Выйти</button>
+          <button type="button" id="btn-logout" class="btn-glass" data-i18n="prof.logout">Выйти</button>
         </div>
 
         <div class="grid-3">
           <div class="glass-card">
-            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Статус лицензии</div>
-            <div id="prof-sub-status" style="font-size: 17px; font-weight: 700;">—</div>
-            <div id="prof-sub-until" style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">—</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;" data-i18n="prof.licStatus">Статус лицензии</div>
+            <div id="prof-sub-status" style="font-size: 17px; font-weight: 500;">—</div>
+            <div id="prof-sub-until" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">—</div>
           </div>
           <div class="glass-card">
-            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Привязка HWID</div>
-            <div id="prof-hwid" style="font-size: 14px; font-family: monospace;">—</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Привязывается при запуске</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;" data-i18n="prof.hwidBind">Привязка HWID</div>
+            <div id="prof-hwid" class="mono" style="font-size: 14px;">—</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;" data-i18n="prof.hwidHint">Привязывается при запуске</div>
           </div>
           <div class="glass-card">
-            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Защита выдачи</div>
-            <div style="font-size: 15px; font-weight: 600;">Signed URL (60с)</div>
-            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">RLS + SHA-256</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;" data-i18n="prof.dlGuard">Защита выдачи</div>
+            <div style="font-size: 15px; font-weight: 500;">Signed URL (60s)</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">RLS · SHA-256</div>
           </div>
         </div>
 
         <div class="grid-2">
           <div id="redeem" class="glass-card">
-            <h2 style="font-size: 17px; margin-bottom: 12px;">Активация лицензионного ключа</h2>
+            <h2 style="font-size: 16px; font-weight: 500; margin-bottom: 12px;" data-i18n="prof.redeemTitle">Активация лицензионного ключа</h2>
             <form id="redeem-form" style="display: flex; flex-direction: column; gap: 12px;">
-              <input id="license-key-input" class="input-field" placeholder="SHEDNESS-30D-XXXX-XXXX-XXXX-XXXX" autocomplete="off" required />
+              <input id="license-key-input" class="input-field mono" placeholder="SHEDNESS-30D-XXXX-XXXX-XXXX-XXXX" autocomplete="off" required />
               <div id="redeem-turnstile"></div>
-              <button type="submit" id="btn-redeem" class="btn-primary">Применить ключ</button>
+              <button type="submit" id="btn-redeem" class="btn-primary" data-i18n="prof.redeemBtn">Применить ключ</button>
             </form>
           </div>
 
           <div class="glass-card">
-            <h2 style="font-size: 17px; margin-bottom: 12px;">Профиль</h2>
+            <h2 style="font-size: 16px; font-weight: 500; margin-bottom: 12px;" data-i18n="prof.profileTitle">Профиль</h2>
             <form id="profile-form" style="display: flex; flex-direction: column; gap: 12px;">
               <div>
-                <label class="field-label" for="edit-nick">Никнейм</label>
+                <label class="field-label" for="edit-nick" data-i18n="prof.nick">Никнейм</label>
                 <input id="edit-nick" class="input-field" maxlength="16" required />
               </div>
-              <button type="submit" class="btn-glass">Сохранить ник</button>
+              <button type="submit" class="btn-glass" data-i18n="prof.saveNick">Сохранить ник</button>
             </form>
           </div>
         </div>
@@ -147,8 +150,8 @@
         <div id="download" class="glass-card">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
             <div>
-              <h2 style="font-size: 18px;">Скачать Shedness Launcher</h2>
-              <p style="font-size: 13px; color: var(--text-secondary);">Временная подписанная ссылка выдаётся на 60 секунд.</p>
+              <h2 style="font-size: 18px; font-weight: 500;" data-i18n="prof.dlTitle">Скачать Shedness Launcher</h2>
+              <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="prof.dlSub">Временная подписанная ссылка выдаётся на 60 секунд.</p>
             </div>
             <div style="display: flex; gap: 8px;">
               <button type="button" class="btn-primary" data-dl-platform="windows">Windows</button>
@@ -157,27 +160,27 @@
             </div>
           </div>
 
-          <div id="download-locked" class="alert-banner alert-error" style="margin-bottom: 0;">
+          <div id="download-locked" class="alert-banner alert-error" style="margin-bottom: 0;" data-i18n="prof.dlLocked">
             Для скачивания лаунчера необходима активная лицензия. Активируйте ключ выше.
           </div>
 
-          <div id="download-controls" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+          <div id="download-controls" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
             <div>
-              <label class="field-label" for="release-select">Версия</label>
+              <label class="field-label" for="release-select" data-i18n="prof.version">Версия</label>
               <select id="release-select" class="input-field"></select>
             </div>
 
             <div id="release-sha-box" class="glass-subcard hidden">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-                <span id="release-file-meta" style="font-size: 12.5px; color: var(--text-secondary);"></span>
-                <button type="button" id="btn-copy-sha" class="btn-glass" style="padding: 5px 10px; font-size: 12px;">Копировать SHA-256</button>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                <span id="release-file-meta" class="tabular" style="font-size: 13px; color: var(--text-secondary);"></span>
+                <button type="button" id="btn-copy-sha" class="btn-glass" style="height: 32px; padding: 0 12px; font-size: 12px;" data-i18n="prof.copySha">Копировать SHA-256</button>
               </div>
-              <div id="release-sha-text" style="margin-top: 6px; font-family: monospace; font-size: 12px; color: #A3E635; word-break: break-all;"></div>
+              <div id="release-sha-text" class="mono" style="margin-top: 8px; font-size: 12px; color: var(--text-muted); word-break: break-all;"></div>
             </div>
 
-            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-              <button type="button" id="btn-download-launcher" class="btn-primary">Скачать Shedness Launcher</button>
-              <a id="signed-download-link" class="hidden" rel="noopener noreferrer" style="font-size: 13px; color: #4ADE80; text-decoration: underline;"></a>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <button type="button" id="btn-download-launcher" class="btn-primary" data-i18n="prof.dlBtn">Скачать Shedness Launcher</button>
+              <a id="signed-download-link" class="hidden" rel="noopener noreferrer" style="font-size: 13px; color: var(--accent); text-decoration: underline;"></a>
             </div>
           </div>
         </div>
@@ -186,16 +189,17 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>SHEDNESS LAUNCHER</span>
-        <div style="display: flex; gap: 16px;">
-          <a href="./terms.html">Соглашение</a>
-          <a href="./privacy.html">Конфиденциальность</a>
+        <span>Shedness Launcher</span>
+        <div class="footer-links">
+          <a href="./terms.html" data-i18n="footer.terms">Соглашение</a>
+          <a href="./privacy.html" data-i18n="footer.privacy">Конфиденциальность</a>
         </div>
       </div>
     </footer>
   </div>
 
   <script src="./assets/js/site-config.js?v=4"></script>
+  <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/anime.min.js"></script>
   <script src="./assets/js/effects.js?v=3"></script>
   <script src="./assets/js/animations.js"></script>

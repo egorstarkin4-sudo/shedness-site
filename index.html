@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Shedness — нативный лаунчер Minecraft для Windows с поддержкой Vanilla, Fabric, Quilt, NeoForge, Forge, каталогами Modrinth и CurseForge, чатом друзей и 3D скин-студией." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co http://127.0.0.1:54321 http://localhost:54321 https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Shedness — Нативный лаунчер Minecraft</title>
   <link rel="icon" type="image/png" href="./assets/img/logo.png" />
   <link rel="stylesheet" href="./assets/css/styles.css" />
 </head>
-<body>
+<body data-i18n-title="page.title.home">
   <div class="site-content">
     <header class="site-header">
       <div class="header-inner">
@@ -19,18 +19,22 @@
           <span>Shedness</span>
         </a>
 
-        <nav class="header-nav" aria-label="Навигация">
-          <a href="#preview" class="nav-link">Лаунчер</a>
-          <a href="#features" class="nav-link">Возможности</a>
-          <a href="#releases" class="nav-link">Релизы</a>
-          <a href="#faq" class="nav-link">Вопросы</a>
+        <nav class="header-nav" aria-label="Navigation">
+          <a href="#preview" class="nav-link" data-i18n="nav.launcher">Лаунчер</a>
+          <a href="#features" class="nav-link" data-i18n="nav.features">Возможности</a>
+          <a href="#releases" class="nav-link" data-i18n="nav.releases">Релизы</a>
+          <a href="#faq" class="nav-link" data-i18n="nav.faq">Вопросы</a>
         </nav>
 
         <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang-choice="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang-choice="en">EN</button>
+          </div>
           <a href="./profile.html" class="nav-text-action">
-            <span id="nav-account-label">Войти</span>
+            <span id="nav-account-label" data-i18n="nav.login">Войти</span>
           </a>
-          <a href="./profile.html#download" class="btn-primary">Скачать</a>
+          <a href="./profile.html#download" class="btn-primary" data-i18n="nav.download">Скачать</a>
         </div>
       </div>
     </header>
@@ -43,176 +47,177 @@
             <span class="status-dot" aria-hidden="true"></span>
             <span>Windows 10 / 11 · C++20 · v1.1.5</span>
           </div>
-          <h1 class="hero-title">Нативный лаунчер Minecraft для модов и сборок</h1>
-          <p class="hero-sub">
+          <h1 class="hero-title" data-i18n="hero.title">Нативный лаунчер Minecraft для модов и сборок</h1>
+          <p class="hero-sub" data-i18n="hero.sub">
             Запуск Vanilla, Fabric, Quilt, NeoForge и Forge без лишнего веса. Встроенные каталоги Modrinth и CurseForge, обмен сборками с друзьями и 3D скин-студия в одном окне.
           </p>
           <div class="hero-cta-row">
-            <a href="./profile.html#download" class="btn-primary">Скачать лаунчер</a>
-            <a href="./profile.html#redeem" class="btn-glass">Активировать ключ</a>
+            <a href="./profile.html#download" class="btn-primary" data-i18n="hero.ctaDownload">Скачать лаунчер</a>
+            <a href="./profile.html#redeem" class="btn-glass" data-i18n="hero.ctaRedeem">Активировать ключ</a>
           </div>
         </div>
 
-        <!-- Interactive Desktop Launcher Preview -->
-        <div id="preview" class="launcher-window" aria-label="Превью интерфейса Shedness Launcher">
-          <div class="launcher-titlebar">
-            <div class="launcher-titlebar-brand">
-              <img src="./assets/img/logo.png" alt="" />
-              <span class="launcher-titlebar-label">Shedness</span>
+        <!-- Interactive Ember Launcher Window Preview -->
+        <div id="preview" class="launcher-window ember-preview" aria-label="Shedness Launcher Ember Preview">
+          <div class="ember-topbar">
+            <div class="ember-topbar-left">
+              <div class="ember-brand">
+                <img src="./assets/img/logo.png" alt="" />
+                <span>Shedness</span>
+              </div>
+              <div class="ember-nav">
+                <button type="button" class="ember-nav-btn active" data-launcher-tab="play" data-i18n="ember.tabPlay">Играть</button>
+                <button type="button" class="ember-nav-btn" data-launcher-tab="versions" data-i18n="ember.tabVersions">Версии</button>
+                <button type="button" class="ember-nav-btn" data-launcher-tab="mods" data-i18n="ember.tabMods">Моды</button>
+                <button type="button" class="ember-nav-btn" data-launcher-tab="skins" data-i18n="ember.tabSkins">Скины</button>
+                <button type="button" class="ember-nav-btn" data-launcher-tab="settings" data-i18n="ember.tabSettings">Настройки</button>
+              </div>
             </div>
-            <div class="win-caption-controls" aria-hidden="true">
-              <span class="win-caption-btn">
-                <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" /></svg>
-              </span>
-              <span class="win-caption-btn">
-                <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
-              </span>
+
+            <div class="ember-topbar-right">
+              <span class="ember-ram-chip">4 GB</span>
+              <div class="ember-account-chip">
+                <span class="ember-account-dot">S</span>
+                <span class="ember-account-label">Player</span>
+              </div>
+              <div class="win-caption-controls" aria-hidden="true">
+                <span class="win-caption-btn">
+                  <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" /></svg>
+                </span>
+                <span class="win-caption-btn">
+                  <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
+                </span>
+              </div>
             </div>
           </div>
 
-          <div class="launcher-body">
-            <aside class="launcher-sidebar">
-              <div class="launcher-nav">
-                <button type="button" class="launcher-nav-btn active" data-launcher-tab="play">
-                  <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-                  <span>Играть</span>
-                </button>
-                <button type="button" class="launcher-nav-btn" data-launcher-tab="versions">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5" /><rect x="3" y="14" width="18" height="6" rx="1.5" /></svg>
-                  <span>Версии</span>
-                </button>
-                <button type="button" class="launcher-nav-btn" data-launcher-tab="mods">
-                  <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" /><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5" /></svg>
-                  <span>Моды</span>
-                </button>
-                <button type="button" class="launcher-nav-btn" data-launcher-tab="skins">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>
-                  <span>Скины</span>
-                </button>
-                <button type="button" class="launcher-nav-btn" data-launcher-tab="settings">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
-                  <span>Настройки</span>
-                </button>
+          <div class="ember-canvas">
+            <!-- Ember Play View -->
+            <div class="launcher-view ember-play-stage active" data-launcher-view="play">
+              <div class="ember-play-top">
+                <div class="ember-whatsnew-card">
+                  <div class="ember-wn-head">
+                    <span class="ember-wn-title" data-i18n="ember.whatsNew">Что нового</span>
+                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">v1.1.5</span>
+                  </div>
+                  <div class="ember-wn-list">
+                    <div class="ember-wn-row">
+                      <span class="ember-wn-ver">1.1.5</span>
+                      <span data-i18n="ember.wn1">Зимний визуал, гирлянда и желейная физика интерфейса</span>
+                    </div>
+                    <div class="ember-wn-row">
+                      <span class="ember-wn-ver">1.1.5</span>
+                      <span data-i18n="ember.wn2">iOS 26 Liquid Glass и облачные аватарки друзей</span>
+                    </div>
+                    <div class="ember-wn-row">
+                      <span class="ember-wn-ver">1.1.5</span>
+                      <span data-i18n="ember.wn3">Каталог CurseForge Core API и загрузчик Quilt</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div class="launcher-account-tile">
-                <div class="launcher-account-avatar">S</div>
+              <div class="ember-launch-dock">
+                <div class="ember-dock-main">
+                  <div class="ember-dock-left">
+                    <div class="ember-dock-avatar">
+                      <img src="./assets/img/logo.png" alt="" />
+                    </div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <h3 class="launcher-stage-title tabular">Minecraft 1.21.11</h3>
+                        <span id="preview-loader-pill" class="pill-tag" style="margin-bottom: 0;">Fabric</span>
+                      </div>
+                      <div class="launcher-stage-sub">
+                        <span class="status-dot positive" aria-hidden="true"></span>
+                        <span data-i18n="ember.ready">Готово к запуску · Java 21 определена</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="./profile.html#download" class="btn-primary" data-i18n="hero.ctaDownload">Скачать лаунчер</a>
+                </div>
+
+                <div class="ember-dock-bottom">
+                  <div class="seg-control">
+                    <button type="button" class="seg-btn" data-loader-choice="vanilla">Vanilla</button>
+                    <button type="button" class="seg-btn active" data-loader-choice="fabric">Fabric</button>
+                    <button type="button" class="seg-btn" data-loader-choice="quilt">Quilt</button>
+                    <button type="button" class="seg-btn" data-loader-choice="neoforge">NeoForge</button>
+                    <button type="button" class="seg-btn" data-loader-choice="forge">Forge</button>
+                  </div>
+                  <div id="preview-console-line" class="launcher-console">
+                    [Shedness] Профиль fabric 1.21.11 готов к запуску
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Versions View -->
+            <div class="launcher-view" data-launcher-view="versions">
+              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
                 <div>
-                  <div class="launcher-account-name">Player</div>
-                  <div class="launcher-account-sub">Microsoft / Offline</div>
+                  <div class="feature-title tabular">Minecraft 1.21.11</div>
+                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver1Desc">Vanilla, Fabric, Quilt, NeoForge и Forge</div>
+                </div>
+                <span class="mono" style="font-size: 12px; color: var(--accent);" data-i18n="ember.verLatest">Актуальная</span>
+              </div>
+              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                <div>
+                  <div class="feature-title tabular">Minecraft 1.20.4</div>
+                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver2Desc">Стабильные сборки Modrinth и CurseForge</div>
+                </div>
+                <span class="mono" style="font-size: 12px; color: var(--text-muted);" data-i18n="ember.verRelease">Релиз</span>
+              </div>
+              <div class="ember-panel-card" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                <div>
+                  <div class="feature-title tabular">1.7.10 — 1.21.x</div>
+                  <div class="feature-desc" style="font-size: 13px;" data-i18n="ember.ver3Desc">Полный каталог релизов и снапшотов с изолированными инстанциями</div>
+                </div>
+                <span class="mono" style="font-size: 12px; color: var(--text-muted);" data-i18n="ember.verArchive">Архив</span>
+              </div>
+            </div>
+
+            <!-- Mods View -->
+            <div class="launcher-view" data-launcher-view="mods">
+              <div class="grid-3">
+                <div class="ember-panel-card">
+                  <div class="feature-title">Sodium</div>
+                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod1Meta">Modrinth · Оптимизация</div>
+                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod1Desc">Переписанный рендер мира с высоким и ровным FPS</p>
+                </div>
+                <div class="ember-panel-card">
+                  <div class="feature-title">Iris Shaders</div>
+                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod2Meta">Modrinth · Шейдеры</div>
+                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod2Desc">Запуск современных шейдерпаков на Fabric, Quilt и NeoForge</p>
+                </div>
+                <div class="ember-panel-card">
+                  <div class="feature-title">CurseForge + Modrinth</div>
+                  <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" data-i18n="ember.mod3Meta">Прямой каталог</div>
+                  <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.mod3Desc">Поиск модов, ресурспаков, шейдеров и .mrpack прямо из лаунчера</p>
                 </div>
               </div>
-            </aside>
+            </div>
 
-            <div class="launcher-main">
-              <!-- Play View -->
-              <div class="launcher-view active" data-launcher-view="play">
-                <div class="launcher-stage-hero">
-                  <div class="launcher-stage-meta">
-                    <span id="preview-loader-pill" class="pill-tag" style="margin-bottom: 0; align-self: flex-start;">Fabric</span>
-                    <h3 class="launcher-stage-title tabular">Minecraft 1.21.11</h3>
-                    <div class="launcher-stage-sub">
-                      <span class="status-dot positive" aria-hidden="true"></span>
-                      <span>Готово к запуску · Java 21 определена</span>
-                    </div>
-                  </div>
-                  <a href="./profile.html#download" class="btn-primary">Скачать лаунчер</a>
-                </div>
-
-                <div class="grid-2">
-                  <div class="glass-subcard">
-                    <div class="feature-title">Аккаунты</div>
-                    <p class="feature-desc" style="font-size: 13px; margin-bottom: 12px;">
-                      Официальный вход Microsoft OAuth без хранения пароля на диске и быстрые оффлайн-профили.
-                    </p>
-                    <div class="mono" style="font-size: 12px; color: var(--text-muted);">
-                      Microsoft OAuth · Offline · DPAPI
-                    </div>
-                  </div>
-
-                  <div class="glass-subcard">
-                    <div class="feature-title" style="margin-bottom: 8px;">Модлоадер</div>
-                    <div class="seg-control">
-                      <button type="button" class="seg-btn" data-loader-choice="vanilla">Vanilla</button>
-                      <button type="button" class="seg-btn active" data-loader-choice="fabric">Fabric</button>
-                      <button type="button" class="seg-btn" data-loader-choice="quilt">Quilt</button>
-                      <button type="button" class="seg-btn" data-loader-choice="neoforge">NeoForge</button>
-                      <button type="button" class="seg-btn" data-loader-choice="forge">Forge</button>
-                    </div>
-                    <div id="preview-console-line" class="launcher-console">
-                      [Shedness] Профиль fabric 1.21.11 готов к запуску
-                    </div>
-                  </div>
+            <!-- Skins View -->
+            <div class="launcher-view" data-launcher-view="skins">
+              <div class="ember-panel-card">
+                <div class="feature-title" style="margin-bottom: 8px;" data-i18n="ember.skinsTitle">Скин-студия 64×64 и 3D-превью</div>
+                <p class="feature-desc" style="font-size: 13px; margin-bottom: 12px;" data-i18n="ember.skinsDesc">
+                  Встроенный пиксельный редактор текстур, выбор модели Classic (4px) и Slim (3px), вращаемое WebGL 3D-превью и управление плащами.
+                </p>
+                <div class="mono" style="font-size: 12px; color: var(--text-muted);">
+                  64×64 Editor · Classic / Slim · 3D WebGL · Capes
                 </div>
               </div>
+            </div>
 
-              <!-- Versions View -->
-              <div class="launcher-view" data-launcher-view="versions">
-                <div class="glass-subcard" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                  <div>
-                    <div class="feature-title tabular">Minecraft 1.21.11</div>
-                    <div class="feature-desc" style="font-size: 13px;">Vanilla, Fabric, Quilt, NeoForge и Forge</div>
-                  </div>
-                  <span class="mono" style="font-size: 12px; color: var(--accent);">Актуальная</span>
-                </div>
-                <div class="glass-subcard" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                  <div>
-                    <div class="feature-title tabular">Minecraft 1.20.4</div>
-                    <div class="feature-desc" style="font-size: 13px;">Стабильные сборки Modrinth и CurseForge</div>
-                  </div>
-                  <span class="mono" style="font-size: 12px; color: var(--text-muted);">Релиз</span>
-                </div>
-                <div class="glass-subcard" style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-                  <div>
-                    <div class="feature-title tabular">1.7.10 — 1.21.x</div>
-                    <div class="feature-desc" style="font-size: 13px;">Полный каталог релизов и снапшотов с изолированными инстанциями</div>
-                  </div>
-                  <span class="mono" style="font-size: 12px; color: var(--text-muted);">Архив</span>
-                </div>
-              </div>
-
-              <!-- Mods View -->
-              <div class="launcher-view" data-launcher-view="mods">
-                <div class="grid-3">
-                  <div class="glass-subcard">
-                    <div class="feature-title">Sodium</div>
-                    <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Modrinth · Оптимизация</div>
-                    <p class="feature-desc" style="font-size: 13px;">Переписанный рендер мира с высоким и ровным FPS</p>
-                  </div>
-                  <div class="glass-subcard">
-                    <div class="feature-title">Iris Shaders</div>
-                    <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Modrinth · Шейдеры</div>
-                    <p class="feature-desc" style="font-size: 13px;">Запуск современных шейдерпаков на Fabric, Quilt и NeoForge</p>
-                  </div>
-                  <div class="glass-subcard">
-                    <div class="feature-title">CurseForge + Modrinth</div>
-                    <div class="mono" style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Прямой каталог</div>
-                    <p class="feature-desc" style="font-size: 13px;">Поиск модов, ресурспаков, шейдеров и .mrpack прямо из лаунчера</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Skins View -->
-              <div class="launcher-view" data-launcher-view="skins">
-                <div class="glass-subcard">
-                  <div class="feature-title" style="margin-bottom: 8px;">Скин-студия 64×64 и 3D-превью</div>
-                  <p class="feature-desc" style="font-size: 13px; margin-bottom: 12px;">
-                    Встроенный пиксельный редактор текстур, выбор модели Classic (4px) и Slim (3px), вращаемое WebGL 3D-превью и управление плащами.
-                  </p>
-                  <div class="mono" style="font-size: 12px; color: var(--text-muted);">
-                    64×64 Editor · Classic / Slim · 3D WebGL · Capes
-                  </div>
-                </div>
-              </div>
-
-              <!-- Settings View -->
-              <div class="launcher-view" data-launcher-view="settings">
-                <div class="glass-subcard">
-                  <div class="feature-title" style="margin-bottom: 8px;">Java, память и Discord RPC</div>
-                  <p class="feature-desc" style="font-size: 13px;">
-                    Автопоиск Java через PATH и JAVA_HOME, раздельные настройки RAM и JVM-аргументов для каждой сборки, снапшоты миров и статус игры в Discord.
-                  </p>
-                </div>
+            <!-- Settings View -->
+            <div class="launcher-view" data-launcher-view="settings">
+              <div class="ember-panel-card">
+                <div class="feature-title" style="margin-bottom: 8px;" data-i18n="ember.settingsTitle">Java, память и Discord RPC</div>
+                <p class="feature-desc" style="font-size: 13px;" data-i18n="ember.settingsDesc">
+                  Автопоиск Java через PATH и JAVA_HOME, раздельные настройки RAM и JVM-аргументов для каждой сборки, снапшоты миров и статус игры в Discord.
+                </p>
               </div>
             </div>
           </div>
@@ -224,10 +229,10 @@
         <div class="section-head">
           <div class="section-kicker">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Возможности</span>
+            <span data-i18n="feat.kicker">Возможности</span>
           </div>
-          <h2 class="section-title">Инструменты для сборок без лишнего шума</h2>
-          <p class="section-desc">
+          <h2 class="section-title" data-i18n="feat.title">Инструменты для сборок без лишнего шума</h2>
+          <p class="section-desc" data-i18n="feat.desc">
             Нативный C++20 клиент под Windows: быстрый старт, изолированные профили и проверка каждого скачанного файла.
           </p>
         </div>
@@ -236,9 +241,9 @@
           <div class="feature-card">
             <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" /><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5" /></svg>
             <div>
-              <h3 class="feature-title">Modrinth и CurseForge в одном окне</h3>
-              <p class="feature-desc">
-                Установка модов, шейдеров, ресурспаков и сборок с автоматическим подбором зависимостей под выбранный загрузчик: Vanilla, Fabric, Quilt, NeoForge или Forge.
+              <h3 class="feature-title" data-i18n="feat.c1Title">Modrinth и CurseForge в одном окне</h3>
+              <p class="feature-desc" data-i18n="feat.c1Desc">
+                Установка модов, шейдеров, ресурспаков и сборок с автоматическим подбором зависимостей под Vanilla, Fabric, Quilt, NeoForge или Forge.
               </p>
             </div>
           </div>
@@ -246,8 +251,8 @@
           <div class="feature-card">
             <svg class="feature-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
             <div>
-              <h3 class="feature-title">Друзья, чат и передача сборок</h3>
-              <p class="feature-desc">
+              <h3 class="feature-title" data-i18n="feat.c2Title">Друзья, чат и передача сборок</h3>
+              <p class="feature-desc" data-i18n="feat.c2Desc">
                 Отправка своей сборки в формате .mrpack и приглашений на сервер прямо в личный чат лаунчера с облачными аватарками и установкой в один клик.
               </p>
             </div>
@@ -258,32 +263,32 @@
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" /></svg>
             <div>
-              <h3 class="feature-title">3D скин-студия</h3>
-              <p class="feature-desc">Редактор 64×64, превью модели Classic/Slim и загрузка плащей</p>
+              <h3 class="feature-title" data-i18n="feat.c3Title">3D скин-студия</h3>
+              <p class="feature-desc" data-i18n="feat.c3Desc">Редактор 64×64, превью модели Classic/Slim и загрузка плащей</p>
             </div>
           </div>
 
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8M12 18v3" /></svg>
             <div>
-              <h3 class="feature-title">Гибкое оформление</h3>
-              <p class="feature-desc">Темы, стиль Ember, свой CSS, экспорт пресетов .shedtheme и настройка блоков</p>
+              <h3 class="feature-title" data-i18n="feat.c4Title">Стиль Ember и гибкое оформление</h3>
+              <p class="feature-desc" data-i18n="feat.c4Desc">Liquid Glass, желейная физика, свой CSS, экспорт .shedtheme и настройка блоков</p>
             </div>
           </div>
 
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" /></svg>
             <div>
-              <h3 class="feature-title">Проверка SHA-256 и Signed URL</h3>
-              <p class="feature-desc">Выдача установщика по временной ссылке на 60 секунд с эталонным хешем</p>
+              <h3 class="feature-title" data-i18n="feat.c5Title">Проверка SHA-256 и Signed URL</h3>
+              <p class="feature-desc" data-i18n="feat.c5Desc">Выдача установщика по временной ссылке на 60 секунд с эталонным хешем</p>
             </div>
           </div>
 
           <div class="feature-row">
             <svg class="feature-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
             <div>
-              <h3 class="feature-title">Изоляция инстанций и Java</h3>
-              <p class="feature-desc">Раздельные моды, конфиги, RAM, JVM-аргументы и резервные копии миров</p>
+              <h3 class="feature-title" data-i18n="feat.c6Title">Изоляция инстанций и Java</h3>
+              <p class="feature-desc" data-i18n="feat.c6Desc">Раздельные моды, конфиги, RAM, JVM-аргументы и резервные копии миров</p>
             </div>
           </div>
         </div>
@@ -294,10 +299,10 @@
         <div class="section-head">
           <div class="section-kicker">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Релизы</span>
+            <span data-i18n="rel.kicker">Релизы</span>
           </div>
-          <h2 class="section-title">Актуальные сборки и SHA-256</h2>
-          <p class="section-desc">
+          <h2 class="section-title" data-i18n="rel.title">Актуальные сборки и SHA-256</h2>
+          <p class="section-desc" data-i18n="rel.desc">
             Файлы выдаются в личном кабинете по активной лицензии через временную подписанную ссылку (60 секунд).
           </p>
         </div>
@@ -308,16 +313,16 @@
               <span class="release-ver">Windows x64</span>
               <span class="mono" style="font-size: 12px; color: var(--text-muted);">SHA-256</span>
             </div>
-            <p class="release-meta">
+            <p class="release-meta" data-i18n="rel.winDesc">
               Официальный установщик Shedness Launcher с автоматической проверкой целостности.
             </p>
           </div>
           <div class="release-card" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
             <div>
-              <div class="release-ver">Доступ по лицензии</div>
-              <p class="release-meta" style="margin-top: 4px;">Войдите и активируйте ключ для загрузки</p>
+              <div class="release-ver" data-i18n="rel.licTitle">Доступ по лицензии</div>
+              <p class="release-meta" style="margin-top: 4px;" data-i18n="rel.licDesc">Войдите и активируйте ключ для загрузки</p>
             </div>
-            <a href="./profile.html#download" class="btn-primary">Перейти к загрузке</a>
+            <a href="./profile.html#download" class="btn-primary" data-i18n="rel.licBtn">Перейти к загрузке</a>
           </div>
         </div>
       </section>
@@ -327,39 +332,39 @@
         <div class="section-head">
           <div class="section-kicker">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Вопросы</span>
+            <span data-i18n="faq.kicker">Вопросы</span>
           </div>
-          <h2 class="section-title">Частые вопросы</h2>
+          <h2 class="section-title" data-i18n="faq.title">Частые вопросы</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-trigger">
-              <span>Как скачать Shedness Launcher</span>
+              <span data-i18n="faq.q1">Как скачать Shedness Launcher</span>
               <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
             </button>
-            <div class="faq-answer">
-              Зарегистрируйтесь в личном кабинете, активируйте лицензионный ключ формата <code>SHEDNESS-...</code>, после чего в разделе загрузки станет доступна временная подписанная ссылка (TTL 60 сек) и эталонный SHA-256 хеш файла.
+            <div class="faq-answer" data-i18n="faq.a1">
+              Зарегистрируйтесь в личном кабинете, активируйте лицензионный ключ формата SHEDNESS-..., после чего в разделе загрузки станет доступна временная подписанная ссылка (TTL 60 сек) и эталонный SHA-256 хеш файла.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>Какие загрузчики и версии Minecraft поддерживаются</span>
+              <span data-i18n="faq.q2">Какие загрузчики и версии Minecraft поддерживаются</span>
               <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faq.a2">
               Поддерживаются Vanilla, Fabric, Quilt, NeoForge и Forge от 1.7.10 до актуальных релизов и снапшотов, а также прямой поиск и установка модов, ресурспаков, шейдеров и сборок из Modrinth и CurseForge.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>Как проверить целостность скачанного установщика</span>
+              <span data-i18n="faq.q3">Как проверить целостность скачанного установщика</span>
               <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
             </button>
-            <div class="faq-answer">
-              Рядом с кнопкой загрузки отображается эталонный SHA-256 хеш из базы данных. Его можно сверить локально командой <code>Get-FileHash ShednessLauncherSetup.exe</code> в PowerShell.
+            <div class="faq-answer" data-i18n="faq.a3">
+              Рядом с кнопкой загрузки отображается эталонный SHA-256 хеш из базы данных. Его можно сверить локально командой Get-FileHash ShednessLauncherSetup.exe в PowerShell.
             </div>
           </div>
         </div>
@@ -373,9 +378,9 @@
           <span>Shedness Launcher</span>
         </div>
         <div class="footer-links">
-          <a href="./profile.html">Личный кабинет</a>
-          <a href="./terms.html">Соглашение</a>
-          <a href="./privacy.html">Конфиденциальность</a>
+          <a href="./profile.html" data-i18n="footer.account">Личный кабинет</a>
+          <a href="./terms.html" data-i18n="footer.terms">Соглашение</a>
+          <a href="./privacy.html" data-i18n="footer.privacy">Конфиденциальность</a>
         </div>
         <div>© 2026 Shedness Launcher. Not affiliated with Mojang AB.</div>
       </div>
@@ -383,6 +388,7 @@
   </div>
 
   <script src="./assets/js/site-config.js"></script>
+  <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/anime.min.js"></script>
   <script src="./assets/js/effects.js"></script>
   <script src="./assets/js/animations.js"></script>

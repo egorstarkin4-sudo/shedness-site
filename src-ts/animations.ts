@@ -207,7 +207,98 @@ function initPageTransitions(anime: AnimeInstance): void {
   });
 }
 
+function enhanceCustomSelects(): void {
+  const selects = document.querySelectorAll<HTMLSelectElement>("select.input-field");
+  if (selects.length === 0) return;
+
+  const closeAll = (except?: HTMLElement) => {
+    document.querySelectorAll<HTMLElement>(".c-select.open").forEach((el) => {
+      if (el !== except) {
+        el.classList.remove("open");
+        el.querySelector(".c-select-menu")?.classList.add("hidden");
+      }
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target?.closest(".c-select")) closeAll();
+  });
+
+  selects.forEach((sel) => {
+    if (sel.dataset.cSelectInit === "1") return;
+    sel.dataset.cSelectInit = "1";
+
+    const wrap = document.createElement("div");
+    wrap.className = "c-select";
+    sel.parentNode?.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add("c-select-native");
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "c-select-trigger";
+
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "tabular";
+    labelSpan.style.overflow = "hidden";
+    labelSpan.style.textOverflow = "ellipsis";
+    labelSpan.style.whiteSpace = "nowrap";
+
+    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrow.setAttribute("viewBox", "0 0 24 24");
+    arrow.setAttribute("class", "c-select-arrow");
+    arrow.setAttribute("fill", "none");
+    arrow.setAttribute("stroke", "currentColor");
+    arrow.setAttribute("stroke-width", "1.75");
+    const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    poly.setAttribute("points", "6 9 12 15 18 9");
+    arrow.appendChild(poly);
+
+    trigger.append(labelSpan, arrow);
+
+    const menu = document.createElement("div");
+    menu.className = "c-select-menu hidden";
+
+    wrap.append(trigger, menu);
+
+    const sync = () => {
+      const opts = Array.from(sel.options);
+      const selected = opts[sel.selectedIndex] ?? opts[0];
+      labelSpan.textContent = selected ? selected.textContent ?? "" : "—";
+      menu.replaceChildren();
+      opts.forEach((opt, idx) => {
+        const item = document.createElement("div");
+        item.className = "c-select-option tabular" + (idx === sel.selectedIndex ? " selected" : "");
+        item.textContent = opt.textContent ?? "";
+        item.addEventListener("click", () => {
+          sel.selectedIndex = idx;
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          sync();
+          closeAll();
+        });
+        menu.appendChild(item);
+      });
+    };
+
+    trigger.addEventListener("click", () => {
+      const willOpen = !wrap.classList.contains("open");
+      closeAll(wrap);
+      wrap.classList.toggle("open", willOpen);
+      menu.classList.toggle("hidden", !willOpen);
+    });
+
+    sel.addEventListener("change", sync);
+    const mo = new MutationObserver(sync);
+    mo.observe(sel, { childList: true, subtree: true, attributes: true });
+    sync();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  enhanceCustomSelects();
+
   const anime = getAnime();
   if (!anime) return;
 

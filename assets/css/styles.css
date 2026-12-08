@@ -4,7 +4,36 @@
  * restrained typography (400/500/600), nested radii, single ease-out curve.
  * ============================================================================ */
 
+@font-face {
+  font-family: "Golos Text";
+  src: url("../fonts/golos-text.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  /* Combo Fonts from Shedness Launcher */
+  --font-ui: "Golos Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "Literata", Georgia, serif;
+  --font-display: "Montserrat", "Golos Text", sans-serif;
+
   /* Dark Graphite-Slate Neutral Ramp */
   --bg-deepest: #0d0e11;
   --bg-main: #111317;
@@ -62,7 +91,7 @@ html {
 }
 
 body {
-  font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  font-family: var(--font-ui);
   background-color: var(--bg-main);
   color: var(--text-primary);
   min-height: 100vh;
@@ -159,6 +188,7 @@ code,
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 16px;
   line-height: 1;
@@ -209,6 +239,39 @@ code,
 }
 
 .nav-text-action:hover {
+  color: var(--text-primary);
+}
+
+/* Quiet RU / EN Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.lang-btn {
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background-color: var(--bg-raised);
   color: var(--text-primary);
 }
 
@@ -359,6 +422,7 @@ code,
 }
 
 .section-title {
+  font-family: var(--font-heading);
   font-size: clamp(28px, 3.5vw, 36px);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -425,10 +489,11 @@ code,
 }
 
 .hero-title {
-  font-size: clamp(36px, 5vw, 60px);
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 5vw, 58px);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
   color: var(--text-primary);
   margin-bottom: 20px;
 }
@@ -663,11 +728,306 @@ code,
 }
 
 .launcher-stage-title {
+  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--text-primary);
+}
+
+/* ============================================================================
+ * Ember Style Interactive Preview (matches Shedness Launcher Ember mode)
+ * ============================================================================ */
+.launcher-window.ember-preview {
+  position: relative;
+  background-color: #0b0f17;
+  background-image:
+    linear-gradient(180deg, rgba(11, 15, 23, 0.52) 0%, rgba(11, 15, 23, 0.22) 38%, rgba(11, 15, 23, 0.84) 100%),
+    url("../img/aurora.jpg");
+  background-size: cover;
+  background-position: center 28%;
+}
+
+.ember-topbar {
+  height: 52px;
+  padding: 0 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: rgba(13, 17, 24, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(237, 240, 245, 0.10);
+}
+
+.ember-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ember-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.ember-brand img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.ember-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ember-nav-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.ember-nav-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(237, 240, 245, 0.08);
+}
+
+.ember-nav-btn.active {
+  color: var(--text-primary);
+  background-color: rgba(237, 240, 245, 0.14);
+  border-color: rgba(237, 240, 245, 0.16);
+}
+
+.ember-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ember-ram-chip {
+  height: 28px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-xs);
+  background-color: rgba(237, 240, 245, 0.08);
+  border: 1px solid rgba(237, 240, 245, 0.12);
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.ember-account-chip {
+  height: 32px;
+  padding: 0 10px 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(237, 240, 245, 0.07);
+  border: 1px solid rgba(237, 240, 245, 0.12);
+}
+
+.ember-account-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ember-account-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ember-canvas {
+  min-height: 488px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ember-play-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ember-play-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ember-whatsnew-card {
+  width: 296px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background-color: rgba(15, 19, 27, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 240, 245, 0.14);
+}
+
+.ember-wn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ember-wn-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ember-wn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ember-wn-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.ember-wn-ver {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ember-launch-dock {
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background-color: rgba(15, 19, 27, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 240, 245, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ember-dock-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ember-dock-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ember-dock-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ember-dock-avatar img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.ember-dock-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.ember-dock-bottom .seg-control {
+  min-width: 340px;
+}
+
+.ember-dock-bottom .launcher-console {
+  margin-top: 0;
+  flex: 1;
+  min-width: 240px;
+}
+
+.ember-panel-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background-color: rgba(15, 19, 27, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 240, 245, 0.12);
+}
+
+@media (max-width: 900px) {
+  .ember-topbar {
+    height: auto;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .ember-nav {
+    flex-wrap: wrap;
+  }
+  .ember-topbar-right .ember-ram-chip,
+  .ember-topbar-right .ember-account-chip,
+  .ember-topbar-right .win-caption-controls {
+    display: none;
+  }
+  .ember-whatsnew-card {
+    width: 100%;
+  }
+  .ember-dock-bottom .seg-control {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 .launcher-stage-sub {

@@ -1,6 +1,7 @@
 import esbuild from "esbuild";
 
 const entries = [
+  "src-ts/i18n.ts",
   "src-ts/effects.ts",
   "src-ts/animations.ts",
   "src-ts/landing.ts",

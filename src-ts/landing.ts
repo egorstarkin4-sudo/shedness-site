@@ -35,14 +35,27 @@ function initLauncherTabs(): void {
     forge: "Forge",
   };
 
+  let currentLoader = "fabric";
+  const updateConsoleLine = () => {
+    if (!consoleLine) return;
+    const tFn = window.ShednessSiteI18n?.t;
+    consoleLine.textContent = tFn
+      ? tFn("prof.consoleReady", { loader: currentLoader })
+      : `[Shedness] Профиль ${currentLoader} 1.21.11 готов к запуску`;
+  };
+
   loaderBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.loaderChoice ?? "fabric";
+      currentLoader = val;
       loaderBtns.forEach((b) => b.classList.toggle("active", b === btn));
       if (loaderPill) loaderPill.textContent = LOADER_LABELS[val] ?? val;
-      if (consoleLine) consoleLine.textContent = `[Shedness] Профиль ${val} 1.21.11 готов к запуску`;
+      updateConsoleLine();
     });
   });
+
+  window.addEventListener("shedness:lang-change", updateConsoleLine);
+  updateConsoleLine();
 }
 
 function initFaq(): void {
@@ -64,7 +77,8 @@ async function initAuthHeaderAndReleases(): Promise<void> {
   const { data: userRes } = await supabase.auth.getUser();
   const profileBtnText = document.getElementById("nav-account-label");
   if (profileBtnText && userRes.user) {
-    profileBtnText.textContent = "Кабинет";
+    profileBtnText.dataset.i18n = "nav.account";
+    profileBtnText.textContent = window.ShednessSiteI18n?.t("nav.account") ?? "Кабинет";
   }
 
   const listEl = document.getElementById("public-releases-list");
