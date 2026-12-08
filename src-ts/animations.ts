@@ -21,17 +21,41 @@ function getAnime(): AnimeInstance | null {
 
 function animatePageEntrance(anime: AnimeInstance): void {
   const heroTargets = document.querySelectorAll(
-    ".hero .hero-meta, .hero .hero-title, .hero .hero-sub, .hero .hero-cta-row, #preview",
+    ".hero .hero-meta, .hero .hero-title, .hero .hero-sub, .hero .hero-cta-row",
   );
+  const preview = document.getElementById("preview");
+  const previewBar = document.querySelector(".preview-controls-bar");
+
   if (heroTargets.length > 0) {
     anime({
       targets: heroTargets,
       opacity: [0, 1],
-      translateY: [8, 0],
-      delay: anime.stagger(45, { start: 20 }),
-      duration: 380,
+      translateY: [10, 0],
+      delay: anime.stagger(50, { start: 20 }),
+      duration: 420,
       easing: "cubicBezier(0.22, 1, 0.36, 1)",
     });
+    if (preview) {
+      anime({
+        targets: preview,
+        opacity: [0, 1],
+        translateY: [14, 0],
+        scale: [0.985, 1],
+        delay: 180,
+        duration: 520,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+      });
+    }
+    if (previewBar) {
+      anime({
+        targets: previewBar,
+        opacity: [0, 1],
+        translateY: [8, 0],
+        delay: 280,
+        duration: 380,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+      });
+    }
     return;
   }
 
@@ -40,16 +64,97 @@ function animatePageEntrance(anime: AnimeInstance): void {
     anime({
       targets: pageCards,
       opacity: [0, 1],
-      translateY: [8, 0],
-      delay: anime.stagger(40),
-      duration: 340,
+      translateY: [10, 0],
+      delay: anime.stagger(45),
+      duration: 360,
       easing: "cubicBezier(0.22, 1, 0.36, 1)",
     });
   }
 }
 
-function initScrollReveals(_anime: AnimeInstance): void {
-  // Static sections below the fold: no opacity:0 scroll hiding or flying cards.
+function initScrollReveals(anime: AnimeInstance): void {
+  const sections = document.querySelectorAll<HTMLElement>(".section");
+  if (sections.length === 0 || typeof IntersectionObserver !== "function") return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const section = entry.target as HTMLElement;
+        observer.unobserve(section);
+
+        const targets = section.querySelectorAll(
+          ".section-head, .feature-card, .feature-row, .release-card, .faq-item",
+        );
+        if (targets.length === 0) return;
+
+        anime({
+          targets,
+          opacity: [0, 1],
+          translateY: [12, 0],
+          delay: anime.stagger(48),
+          duration: 420,
+          easing: "cubicBezier(0.22, 1, 0.36, 1)",
+        });
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
+  );
+
+  sections.forEach((sec) => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.92) {
+      sec
+        .querySelectorAll<HTMLElement>(
+          ".section-head, .feature-card, .feature-row, .release-card, .faq-item",
+        )
+        .forEach((el) => {
+          el.style.opacity = "0";
+        });
+      observer.observe(sec);
+    }
+  });
+}
+
+function initScrollProgressBar(): void {
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (!header) return;
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  header.appendChild(bar);
+
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+
+function initSubtleCardLight(): void {
+  const selector = ".feature-card, .feature-row, .release-card";
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(selector);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      target.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      target.style.setProperty("--my", `${y.toFixed(1)}%`);
+    },
+    { passive: true },
+  );
 }
 
 function initLauncherTabAnimations(anime: AnimeInstance): void {
@@ -298,6 +403,8 @@ function enhanceCustomSelects(): void {
 
 document.addEventListener("DOMContentLoaded", () => {
   enhanceCustomSelects();
+  initScrollProgressBar();
+  initSubtleCardLight();
 
   const anime = getAnime();
   if (!anime) return;

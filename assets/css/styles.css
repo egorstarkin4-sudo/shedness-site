@@ -173,6 +173,20 @@ code,
   border-bottom: 1px solid var(--border);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.85;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .header-inner {
   max-width: 1120px;
   height: 100%;
@@ -465,6 +479,12 @@ code,
 
 .status-dot.positive {
   background-color: var(--positive);
+  animation: liveDotPulse 2.8s var(--ease) infinite alternate;
+}
+
+@keyframes liveDotPulse {
+  from { opacity: 0.58; }
+  to   { opacity: 1; }
 }
 
 /* ============================================================================
@@ -1090,6 +1110,17 @@ code,
   color: var(--text-primary);
 }
 
+.ember-topbar,
+.ember-whatsnew-card,
+.ember-launch-dock,
+.ember-ram-chip,
+.ember-account-chip {
+  transition:
+    background-color 260ms var(--ease),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
 /* Real iOS 26 Liquid Glass optical refraction inside #preview when toggled ON */
 #preview.preview-liquid-glass .ember-topbar {
   background: rgba(255, 255, 255, 0.08);
@@ -1236,6 +1267,8 @@ code,
 }
 
 .feature-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1243,9 +1276,12 @@ code,
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: border-color var(--dur-med) var(--ease), background-color var(--dur-med) var(--ease);
 }
 
 .feature-row {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1253,6 +1289,36 @@ code,
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  transition: border-color var(--dur-med) var(--ease), background-color var(--dur-med) var(--ease);
+}
+
+.feature-card:hover,
+.feature-row:hover,
+.release-card:hover {
+  border-color: var(--border-strong);
+  background-color: #191d25;
+}
+
+.feature-card::before,
+.feature-row::before,
+.release-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(237, 240, 245, 0.055) 0%,
+    transparent 70%
+  );
+  transition: opacity var(--dur-med) var(--ease);
+}
+
+.feature-card:hover::before,
+.feature-row:hover::before,
+.release-card:hover::before {
+  opacity: 1;
 }
 
 .feature-icon {
@@ -1283,6 +1349,8 @@ code,
  * Releases & Verification
  * ============================================================================ */
 .release-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1290,6 +1358,7 @@ code,
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: border-color var(--dur-med) var(--ease), background-color var(--dur-med) var(--ease);
 }
 
 .release-top {
@@ -1367,15 +1436,27 @@ code,
 }
 
 .faq-answer {
-  display: none;
-  padding: 0 20px 20px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding: 0 20px;
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.6;
+  transition:
+    grid-template-rows 260ms var(--ease),
+    opacity 220ms var(--ease),
+    padding-bottom 260ms var(--ease);
+}
+
+.faq-answer > .faq-answer-inner {
+  overflow: hidden;
 }
 
 .faq-item.open .faq-answer {
-  display: block;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding-bottom: 20px;
 }
 
 /* ============================================================================
