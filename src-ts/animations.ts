@@ -84,7 +84,7 @@ function initScrollReveals(anime: AnimeInstance): void {
         observer.unobserve(section);
 
         const targets = section.querySelectorAll(
-          ".section-head, .feature-card, .feature-row, .release-card, .faq-item",
+          ".section-head, .ed-row, .feature-card, .feature-row, .release-card, .faq-item",
         );
         if (targets.length === 0) return;
 
@@ -106,7 +106,7 @@ function initScrollReveals(anime: AnimeInstance): void {
     if (rect.top > window.innerHeight * 0.92) {
       sec
         .querySelectorAll<HTMLElement>(
-          ".section-head, .feature-card, .feature-row, .release-card, .faq-item",
+          ".section-head, .ed-row, .feature-card, .feature-row, .release-card, .faq-item",
         )
         .forEach((el) => {
           el.style.opacity = "0";
